@@ -1,0 +1,80 @@
+{
+  "capturedAt": "2026-12-20T13:10:00.000Z",
+  "monitors": [
+    {
+      "id": "seed-bizinfo-quantum",
+      "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000115550",
+      "title": "2025년 국산 양자기술 소부장 보급ㆍ활용 지원 사업 수요처 모집 연장 공고",
+      "category": "Government grant · KR",
+      "provenance": "After snapshot captured live from bizinfo.go.kr (기업마당) on 2026-12-20 KST. Before snapshot is an illustrative pre-extension state of the same notice: title without '연장', deadline 2025.10.10 instead of 2025.10.20.",
+      "snapshots": [
+        {
+          "id": "seed-bizinfo-quantum-s1",
+          "label": "Before · original notice (illustrative)",
+          "fetchedAt": "2026-12-18T01:00:00.000Z",
+          "derived": true,
+          "source": "seed",
+          "contentMd": "# 2025년 국산 양자기술 소부장 보급ㆍ활용 지원 사업 수요처 모집 공고\n\n- 게시일: 2025.10.15\n- 소관부처·지자체: 과학기술정보통신부\n- 사업수행기관: 한국지능정보사회진흥원\n- 신청기간: 2025.09.15 ~ 2025.10.10\n- 분야: 기술\n\n## 사업개요\n\n「양자과학기술 및 양자산업 육성에 관한 법률」 제14조, 제16조 등에 따라 '국산 양자기술 소부장 보급ㆍ활용 지원 사업' 관련 수요처를 모집하기 위해 다음과 같이 공고하오니 많은 신청 바랍니다.\n\n- 지원대상: 국내 중견ㆍ중소ㆍ벤처기업, 대학ㆍ연구소ㆍ공공기관 등 양자분야 국산 소부장 도입을 희망하는 기업 또는 기관\n- 민간·공공부문 기업 또는 기관 (대기업 제외)\n- 지원내용: 양자분야 국산 소부장 구매 비용 최대 1억원 이내 지원\n- 선정된 수요처에 양자분야 국산 소부장 구매 및 납품 지원, 공급기업에서 수요처 요구사항 및 전문기술 지원\n\n## 사업신청 방법\n\n- 이메일 접수 — 자세한 신청방법은 공고문 참조\n\n## 문의처\n\n- KAIT 사업전략협력실 / NIA 양자기술활용센터\n\n## 첨부파일\n\n- (수요기업) 2025년 양자기술 소부장 보급 활용 지원사업 수요처 모집 공고.hwp\n"
+        },
+        {
+          "id": "seed-bizinfo-quantum-s2",
+          "label": "After · live capture 2026-12-20",
+          "fetchedAt": "2026-12-20T12:45:00.000Z",
+          "derived": false,
+          "source": "seed",
+          "contentMd": "# 2025년 국산 양자기술 소부장 보급ㆍ활용 지원 사업 수요처 모집 연장 공고\n\n- 게시일: 2025.10.15\n- 소관부처·지자체: 과학기술정보통신부\n- 사업수행기관: 한국지능정보사회진흥원\n- 신청기간: 2025.09.15 ~ 2025.10.20\n- 분야: 기술\n\n## 사업개요\n\n「양자과학기술 및 양자산업 육성에 관한 법률」 제14조, 제16조 등에 따라 '국산 양자기술 소부장 보급ㆍ활용 지원 사업' 관련 수요처를 모집하기 위해 다음과 같이 공고하오니 많은 신청 바랍니다.\n\n- 지원대상: 국내 중견ㆍ중소ㆍ벤처기업, 대학ㆍ연구소ㆍ공공기관 등 양자분야 국산 소부장 도입을 희망하는 기업 또는 기관\n- 민간·공공부문 기업 또는 기관 (대기업 제외)\n- 지원내용: 양자분야 국산 소부장 구매 비용 최대 1억원 이내 지원\n- 선정된 수요처에 양자분야 국산 소부장 구매 및 납품 지원, 공급기업에서 수요처 요구사항 및 전문기술 지원\n\n## 사업신청 방법\n\n- 이메일 접수 — 자세한 신청방법은 공고문 참조\n\n## 문의처\n\n- KAIT 사업전략협력실 / NIA 양자기술활용센터\n\n## 첨부파일\n\n- (수요기업) 2025년 양자기술 소부장 보급 활용 지원사업 수요처 모집 공고 (연장).hwp\n"
+        }
+      ]
+    },
+    {
+      "id": "seed-bizinfo-drug",
+      "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/view.do?pblancId=PBLN_000000000128404",
+      "title": "2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고",
+      "category": "R&D grant · KR",
+      "provenance": "After snapshot captured live from bizinfo.go.kr (기업마당) on 2026-12-20 KST. Before snapshot is an illustrative earlier state: deadline 2027.01.12 instead of 2027.01.14 and no inquiry section.",
+      "snapshots": [
+        {
+          "id": "seed-bizinfo-drug-s1",
+          "label": "Before · earlier notice (illustrative)",
+          "fetchedAt": "2026-12-19T02:00:00.000Z",
+          "derived": true,
+          "source": "seed",
+          "contentMd": "# 2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고\n\n- 게시일: 2026.12.15\n- 소관부처·지자체: 보건복지부\n- 사업수행기관: 국가신약개발사업단\n- 신청기간: 2027.01.02 ~ 2027.01.12\n- 분야: 기술\n\n## 사업개요\n\n2027년도 제1차 국가신약개발사업의 신규지원 대상과제를 다음과 같이 공고하오니 해당 연구개발과제를 수행하고자 하는 기관은 관련 규정에 따라 신청하여 주시기를 바랍니다.\n\n- 지원대상: 중소기업, 비영리기관(대학, 연구소, 병원) 등\n- 세부사업별 지원대상이 상이하므로 자세한 사항은 공고문 참조\n- 지원내용: 신약 기반 확충 연구, 신약 R&D 생태계 구축 연구, 신약 임상개발 과제비 지원\n\n## 사업신청 방법\n\n- 온라인 접수 (범부처통합연구지원시스템, IRIS)\n- 자세한 신청방법은 공고문 참조\n\n## 첨부파일\n\n- 붙임1. 2027년도 제1차 신규지원 대상과제 통합공고문 및 안내서.pdf\n"
+        },
+        {
+          "id": "seed-bizinfo-drug-s2",
+          "label": "After · live capture 2026-12-20",
+          "fetchedAt": "2026-12-20T12:50:00.000Z",
+          "derived": false,
+          "source": "seed",
+          "contentMd": "# 2027년 1차 국가신약개발사업 신규지원 대상과제 통합 공고\n\n- 게시일: 2026.12.15\n- 소관부처·지자체: 보건복지부\n- 사업수행기관: 국가신약개발사업단\n- 신청기간: 2027.01.02 ~ 2027.01.14\n- 분야: 기술\n\n## 사업개요\n\n2027년도 제1차 국가신약개발사업의 신규지원 대상과제를 다음과 같이 공고하오니 해당 연구개발과제를 수행하고자 하는 기관은 관련 규정에 따라 신청하여 주시기를 바랍니다.\n\n- 지원대상: 중소기업, 비영리기관(대학, 연구소, 병원) 등\n- 세부사업별 지원대상이 상이하므로 자세한 사항은 공고문 참조\n- 지원내용: 신약 기반 확충 연구, 신약 R&D 생태계 구축 연구, 신약 임상개발 과제비 지원\n\n## 사업신청 방법\n\n- 온라인 접수 (범부처통합연구지원시스템, IRIS)\n- 자세한 신청방법은 공고문 참조\n\n## 문의처\n\n- 범부처통합연구지원시스템(IRIS) 운영센터 — 세부 문의처는 공고문 p.59 참조\n\n## 첨부파일\n\n- 붙임1. 2027년도 제1차 신규지원 대상과제 통합공고문 및 안내서.pdf\n"
+        }
+      ]
+    },
+    {
+      "id": "seed-buildbreak",
+      "url": "https://buildbreak.sh/",
+      "title": "Build Break — Rules, Schedule & Week 1 Prizes",
+      "category": "Hackathon rules · Global",
+      "provenance": "After snapshot distilled from buildbreak.sh/index.md (page updated 2026-12-20). Before snapshot is an illustrative earlier capture: no Firecrawl prize line, Daytona-only participant credits, page updated 2026-12-18.",
+      "snapshots": [
+        {
+          "id": "seed-buildbreak-s1",
+          "label": "Before · earlier capture (illustrative)",
+          "fetchedAt": "2026-12-18T03:00:00.000Z",
+          "derived": true,
+          "source": "seed",
+          "contentMd": "# Build Break\n\n- Event: five-week virtual build event by Convex and partners\n- Dates: December 14 - January 15 (starts Dec 14 · 9:00 AM PT)\n- Page updated: 2026-12-18\n\n## Status\n\nWeek 1 is live. Ship your build by Sunday night.\n\n## Schedule\n\n- **Week 1** (Dec 14-20): New prize announced\n- **Week 2** (Dec 21-27): New prize announced\n- **Week 3** (Dec 28-Jan 3): New prize announced\n- **Week 4** (Jan 4-10): New prize announced\n- **Week 5** (Jan 11-15): New prize announced\n\n## Rules and FAQ\n\n- **Who can join?** You have to be 18 or older. Employees of Convex or a participating partner, and their immediate family, can't enter. It's not open in places where US or local law doesn't allow prize events, including Quebec, Russia, Crimea, Cuba, Iran, North Korea, Syria, and other OFAC-listed countries.\n- **Is it global?** Yes. It's virtual, and open to builders everywhere, with the limits in Who can join.\n- **Solo or teams?** Either. Teams are two people max.\n- **How do I submit?** Sign in on buildbreak.sh and submit your app. Include a live URL and a public GitHub repo. One submission per person or team per week. You can edit it until that week closes.\n- **Can I enter an app I started before December 14?** No. Your app has to be new.\n- **When do weeks unlock and close?** Each week unlocks Monday at 9:00 AM PT. Weeks 1 to 4 close Sunday at 11:59 PM PT. Week 5 and the final deadline are Friday, January 15, 2027 at 5:00 PM PT.\n- **What are the prizes?** Each week has prizes from Convex and the Build Break partners, announced on buildbreak.sh every Monday. One prize per project, not one per person.\n- **Can a weekly winner also win the Grand Prize?** Yes. A weekly winner can still win the Grand Prize, but can't win another weekly prize with the same app.\n- **When are winners announced?** Friday, January 22, 2027.\n\n## Week 1 prizes\n\n- Sentry: Keychron keyboard\n- Convex: Apple AirPods\n- WorkOS: M5Stack Stopwatch\n- AssemblyAI: ESP32-S3 voice board\n- Mastra: 6 months of the Teams plan\n- AssemblyAI: $100 in credits\n- Treg: $200 in credits\n- Supermemory: 3 months of the Scale plan\n- Composio: 6 months of Pro\n- Daytona: $100 in credits for each participant\n- Entire: $100 in credits plus a $75 gift card\n- Instabox: $100 Builder plan\n- Anchor Browser: $100 in credits for each participant, about 1,000 browser tasks\n- Git Cafe: 6 months of the Team plan\n- Revyl: $100 off the Pro plan (per org)\n\n## Participant credits\n\n- Only Daytona is providing credits to all participants.\n\n## Partners\n\nConvex, WorkOS, Firecrawl, Daytona, Treg, Photon, Composio, Mastra, AssemblyAI, Revyl, Supermemory, Entire, Sentry, Instabox, Hedra, Anchor Browser, Git Cafe\n"
+        },
+        {
+          "id": "seed-buildbreak-s2",
+          "label": "After · captured 2026-12-20",
+          "fetchedAt": "2026-12-20T12:55:00.000Z",
+          "derived": false,
+          "source": "seed",
+          "contentMd": "# Build Break\n\n- Event: five-week virtual build event by Convex and partners\n- Dates: December 14 - January 15 (starts Dec 14 · 9:00 AM PT)\n- Page updated: 2026-12-20\n\n## Status\n\nWeek 1 is live. Ship your build by Sunday night.\n\n## Schedule\n\n- **Week 1** (Dec 14-20): New prize announced\n- **Week 2** (Dec 21-27): New prize announced\n- **Week 3** (Dec 28-Jan 3): New prize announced\n- **Week 4** (Jan 4-10): New prize announced\n- **Week 5** (Jan 11-15): New prize announced\n\n## Rules and FAQ\n\n- **Who can join?** You have to be 18 or older. Employees of Convex or a participating partner, and their immediate family, can't enter. It's not open in places where US or local law doesn't allow prize events, including Quebec, Russia, Crimea, Cuba, Iran, North Korea, Syria, and other OFAC-listed countries.\n- **Is it global?** Yes. It's virtual, and open to builders everywhere, with the limits in Who can join.\n- **Solo or teams?** Either. Teams are two people max.\n- **How do I submit?** Sign in on buildbreak.sh and submit your app. Include a live URL and a public GitHub repo. One submission per person or team per week. You can edit it until that week closes.\n- **Can I enter an app I started before December 14?** No. Your app has to be new.\n- **When do weeks unlock and close?** Each week unlocks Monday at 9:00 AM PT. Weeks 1 to 4 close Sunday at 11:59 PM PT. Week 5 and the final deadline are Friday, January 15, 2027 at 5:00 PM PT.\n- **What are the prizes?** Each week has prizes from Convex and the Build Break partners, announced on buildbreak.sh every Monday. One prize per project, not one per person.\n- **Can a weekly winner also win the Grand Prize?** Yes. A weekly winner can still win the Grand Prize, but can't win another weekly prize with the same app.\n- **When are winners announced?** Friday, January 22, 2027.\n\n## Week 1 prizes\n\n- Sentry: Keychron keyboard\n- Convex: Apple AirPods\n- WorkOS: M5Stack Stopwatch\n- AssemblyAI: ESP32-S3 voice board\n- Mastra: 6 months of the Teams plan\n- AssemblyAI: $100 in credits\n- Treg: $200 in credits\n- Supermemory: 3 months of the Scale plan\n- Composio: 6 months of Pro\n- Daytona: $100 in credits for each participant\n- Entire: $100 in credits plus a $75 gift card\n- Instabox: $100 Builder plan\n- Firecrawl: 3 months of the Standard plan\n- Anchor Browser: $100 in credits for each participant, about 1,000 browser tasks\n- Git Cafe: 6 months of the Team plan\n- Revyl: $100 off the Pro plan (per org)\n\n## Participant credits\n\n- Only Daytona and Anchor Browser are providing credits to all participants. Both will send their credits soon.\n\n## Partners\n\nConvex, WorkOS, Firecrawl, Daytona, Treg, Photon, Composio, Mastra, AssemblyAI, Revyl, Supermemory, Entire, Sentry, Instabox, Hedra, Anchor Browser, Git Cafe\n"
+        }
+      ]
+    }
+  ]
+}
