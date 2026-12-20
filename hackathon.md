@@ -142,7 +142,7 @@ diff. Contact emails and phone numbers were omitted from the captured notices.
 
 ## Log
 
-### 2026-12-20 - working tree
+### 2026-12-20 - 1be1259
 
 Built the ChangeWatch Week 1 MVP from scratch: Convex schema (`watchedUrls`, `snapshots`, `diffs`), reactive
 `listFull` query, `addMonitor` + `seedDemo` mutations, and the `scanUrl` action calling Firecrawl
