@@ -2,7 +2,7 @@ import type { Severity } from "./diff";
 
 export type MonitorStatus = "active" | "pending" | "paused" | "error";
 
-export type SnapshotSource = "seed" | "firecrawl" | "fallback";
+export type SnapshotSource = "seed" | "firecrawl" | "fallback" | "simulator";
 
 export interface MonitorRecord {
   id: string;
@@ -66,7 +66,8 @@ export interface ScanOkOutcome {
   monitorId: string;
   fetchedAt: number;
   contentMd: string;
-  provider: "firecrawl";
+  /** "simulator" = keyless live-diff simulation (no Firecrawl key used). */
+  provider: "firecrawl" | "simulator";
 }
 
 export interface ScanFallbackOutcome {
@@ -103,8 +104,8 @@ export interface RunLogEntry {
   at: number;
   monitorId: string | null;
   monitorTitle: string;
-  kind: "seed" | "scan" | "add" | "system";
-  status: "ok" | "changed" | "unchanged" | "fallback" | "error" | "info";
+  kind: "seed" | "scan" | "add" | "system" | "simulator";
+  status: "ok" | "changed" | "unchanged" | "fallback" | "error" | "info" | "blocked";
   message: string;
 }
 

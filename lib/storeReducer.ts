@@ -87,6 +87,9 @@ export function applyScanOutcome(
   }
 
   const snapshotId = `snap-${monitorId}-${fetchedAt}`;
+  const isSimulator = outcome.provider === "simulator";
+  const source = isSimulator ? ("simulator" as const) : ("firecrawl" as const);
+  const originLabel = isSimulator ? "Simulated scan · keyless simulator" : "Live scan · Firecrawl";
   let changeScore = 0;
   let summaryText = "Baseline snapshot saved.";
   const newDiffs: DiffRecord[] = [];
@@ -104,8 +107,8 @@ export function applyScanOutcome(
         contentHash,
         fetchedAt,
         changeScore,
-        label: `Live scan · Firecrawl · ${new Date(fetchedAt).toISOString()}`,
-        source: "firecrawl",
+        label: `${originLabel} · ${new Date(fetchedAt).toISOString()}`,
+        source,
       },
     ];
     newDiffs.push({
@@ -127,8 +130,8 @@ export function applyScanOutcome(
         contentHash,
         fetchedAt,
         changeScore: 0,
-        label: `Baseline · Firecrawl · ${new Date(fetchedAt).toISOString()}`,
-        source: "firecrawl",
+        label: `${isSimulator ? "Baseline · simulator" : "Baseline · Firecrawl"} · ${new Date(fetchedAt).toISOString()}`,
+        source,
       },
     ];
   }

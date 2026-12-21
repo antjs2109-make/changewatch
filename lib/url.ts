@@ -32,19 +32,37 @@ function parseIPv4(host: string): number[] | null {
   return parts;
 }
 
-function isPrivateIPv4(parts: number[]): boolean {
+function privateIPv4Rule(parts: number[]): string | null {
   const [a, b] = parts;
-  if (a === 0) return true; // 0.0.0.0/8
-  if (a === 10) return true; // 10.0.0.0/8
-  if (a === 100 && b >= 64 && b <= 127) return true; // 100.64.0.0/10 (CGNAT)
-  if (a === 127) return true; // loopback
-  if (a === 169 && b === 254) return true; // link-local / cloud metadata
-  if (a === 172 && b >= 16 && b <= 31) return true; // 172.16.0.0/12
-  if (a === 192 && b === 168) return true; // 192.168.0.0/16
-  if (a === 192 && b === 0) return true; // 192.0.0.0/24 (IETF)
-  if (a === 198 && (b === 18 || b === 19)) return true; // benchmarking
-  if (a >= 224) return true; // multicast + reserved
-  return false;
+  if (a === 0) return "reserved 0.0.0.0/8";
+  if (a === 10) return "private RFC1918 10.0.0.0/8";
+  if (a === 100 && b >= 64 && b <= 127) return "CGNAT 100.64.0.0/10";
+  if (a === 127) return "loopback 127.0.0.0/8";
+  if (a === 169 && b === 254) return "link-local / cloud metadata 169.254.0.0/16";
+  if (a === 172 && b >= 16 && b <= 31) return "private RFC1918 172.16.0.0/12";
+  if (a === 192 && b === 168) return "private RFC1918 192.168.0.0/16";
+  if (a === 192 && b === 0) return "IETF protocol 192.0.0.0/24";
+  if (a === 198 && (b === 18 || b === 19)) return "benchmarking 198.18.0.0/15";
+  if (a >= 224) return "multicast / reserved 224.0.0.0+";
+  return null;
+}
+
+/**
+ * Why a hostname is considered internal/private, or null when it is public.
+ * Used by `isPrivateHost` and surfaced by the keyless SSRF simulator badge so
+ * the rule that blocked a request is visible, not just a boolean.
+ */
+export function privateHostRule(hostname: string): string | null {
+  const host = hostname.toLowerCase().replace(/\.$/, "");
+  if (!host) return "empty host";
+  if (host === "localhost" || host.endsWith(".localhost")) return "loopback hostname localhost";
+  if (host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".home.arpa")) {
+    return "internal hostname suffix";
+  }
+  const v4 = parseIPv4(host);
+  if (v4) return privateIPv4Rule(v4);
+  if (host.includes(":")) return isPrivateIPv6(host) ? "private IPv6 range (loopback / ULA / link-local)" : null;
+  return null;
 }
 
 function isPrivateIPv6(host: string): boolean {
@@ -56,20 +74,13 @@ function isPrivateIPv6(host: string): boolean {
   }
   if (h.startsWith("::ffff:")) {
     const v4 = parseIPv4(h.slice(7));
-    if (v4) return isPrivateIPv4(v4);
+    if (v4) return privateIPv4Rule(v4) !== null;
   }
   return false;
 }
 
 export function isPrivateHost(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/\.$/, "");
-  if (!host) return true;
-  if (host === "localhost" || host.endsWith(".localhost")) return true;
-  if (host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".home.arpa")) return true;
-  const v4 = parseIPv4(host);
-  if (v4) return isPrivateIPv4(v4);
-  if (host.includes(":")) return isPrivateIPv6(host);
-  return false;
+  return privateHostRule(hostname) !== null;
 }
 
 /**

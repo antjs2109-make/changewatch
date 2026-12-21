@@ -84,12 +84,18 @@ function MarkdownColumn({ snapshot, role }: { snapshot: SnapshotRecord; role: "B
         <span className="min-w-0 flex-1 truncate text-[11.5px] text-slate-300">{snapshot.label ?? snapshot.id}</span>
         <span
           className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-            snapshot.derived
-              ? "bg-violet-400/15 text-violet-300 ring-1 ring-inset ring-violet-400/30"
-              : "bg-white/[0.06] text-slate-300 ring-1 ring-inset ring-white/10"
+          snapshot.source === "simulator"
+              ? "bg-fuchsia-400/15 text-fuchsia-300 ring-1 ring-inset ring-fuchsia-400/30"
+              : snapshot.derived
+                ? "bg-violet-400/15 text-violet-300 ring-1 ring-inset ring-violet-400/30"
+                : "bg-white/[0.06] text-slate-300 ring-1 ring-inset ring-white/10"
           }`}
         >
-          {snapshot.derived ? "illustrative reconstruction" : "captured"}
+          {snapshot.source === "simulator"
+            ? "simulated · keyless"
+            : snapshot.derived
+              ? "illustrative reconstruction"
+              : "captured"}
         </span>
       </div>
       <div className="flex items-center justify-between border-b border-white/5 px-3 py-1.5 font-mono text-[10px] text-slate-500">
@@ -305,6 +311,11 @@ export function DiffInspector({ monitor, scanning, banner, onScan }: DiffInspect
                     {s.derived && (
                       <span className="rounded-full bg-violet-400/15 px-2 py-0.5 text-[10px] text-violet-300 ring-1 ring-inset ring-violet-400/30">
                         illustrative
+                      </span>
+                    )}
+                    {s.source === "simulator" && (
+                      <span className="rounded-full bg-fuchsia-400/15 px-2 py-0.5 text-[10px] text-fuchsia-300 ring-1 ring-inset ring-fuchsia-400/30">
+                        simulated · keyless
                       </span>
                     )}
                   </div>

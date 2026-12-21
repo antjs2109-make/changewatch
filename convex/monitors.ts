@@ -7,6 +7,7 @@ import {
   type MutationCtx,
 } from "./_generated/server";
 import { buildDiff, normalizeContent, severityFromScore, sha256Hex } from "../lib/diff";
+import { SIMULATOR_SSRF_PROBES, runSsrfGuardProbes, simulatePageUpdate } from "../lib/simulator";
 import { displayHost, validateMonitorUrl } from "../lib/url";
 
 /**
@@ -16,7 +17,7 @@ import { displayHost, validateMonitorUrl } from "../lib/url";
  */
 async function persistSnapshot(
   ctx: MutationCtx,
-  args: { monitorId: import("./_generated/dataModel").Id<"watchedUrls">; contentMd: string; fetchedAt: number; label?: string; source: "seed" | "firecrawl" | "fallback" },
+  args: { monitorId: import("./_generated/dataModel").Id<"watchedUrls">; contentMd: string; fetchedAt: number; label?: string; source: "seed" | "firecrawl" | "fallback" | "simulator" },
 ) {
   const monitor = await ctx.db.get(args.monitorId);
   if (!monitor) throw new Error("Monitor not found");
@@ -39,6 +40,8 @@ async function persistSnapshot(
       unchanged: true as const,
       addedCount: 0,
       removedCount: 0,
+      addedLines: [] as string[],
+      removedLines: [] as string[],
       changeScore: 0,
       summary: "No changes detected.",
       message: "No changes detected — the page hash matches the last snapshot.",
@@ -97,6 +100,8 @@ async function persistSnapshot(
     unchanged: false as const,
     addedCount,
     removedCount,
+    addedLines,
+    removedLines,
     changeScore,
     summary: summaryText,
     message: latest
@@ -229,6 +234,59 @@ export const saveScan = internalMutation({
       label: args.label ?? `Live scan · Firecrawl · ${new Date(args.fetchedAt).toISOString()}`,
       source: "firecrawl",
     });
+  },
+});
+
+/**
+ * Keyless "Live Diff + SSRF Block" simulator for Convex mode.
+ *
+ * Writes one clearly labeled snapshot (`source: "simulator"`) computed by the
+ * shared `simulatePageUpdate` + `persistSnapshot` path, so the reactive
+ * `listFull` query pushes the new diff to the screen without a reload and
+ * without a Firecrawl key. Returns the diff lines, score, and the SSRF guard
+ * results for the internal probe URLs.
+ */
+export const simulateScan = mutation({
+  args: {
+    monitorId: v.id("watchedUrls"),
+    probeUrls: v.optional(v.array(v.string())),
+  },
+  handler: async (ctx, args) => {
+    const monitor = await ctx.db.get(args.monitorId);
+    if (!monitor) throw new Error("Monitor not found.");
+
+    const latest = await ctx.db
+      .query("snapshots")
+      .withIndex("by_monitor", (q) => q.eq("monitorId", args.monitorId))
+      .order("desc")
+      .first();
+    if (!latest) throw new Error("Run the first scan before starting the live-diff simulator.");
+
+    const now = Date.now();
+    const nextContent = simulatePageUpdate(latest.contentMd, now);
+    const probes = runSsrfGuardProbes(args.probeUrls ?? SIMULATOR_SSRF_PROBES);
+
+    const saved = await persistSnapshot(ctx, {
+      monitorId: args.monitorId,
+      contentMd: nextContent,
+      fetchedAt: now,
+      label: `Simulated scan · keyless simulator · ${new Date(now).toISOString()}`,
+      source: "simulator",
+    });
+
+    return {
+      status: "ok" as const,
+      monitorId: args.monitorId as string,
+      monitorTitle: monitor.title,
+      monitorUrl: monitor.url,
+      at: now,
+      addedLines: saved.addedLines,
+      removedLines: saved.removedLines,
+      changeScore: saved.changeScore,
+      summary: saved.summary,
+      message: saved.message,
+      probes,
+    };
   },
 });
 

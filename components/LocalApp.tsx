@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildSeedState } from "@/lib/seed";
+import { runLocalSimulation, type SimulatorOutcome } from "@/lib/simulator";
 import { addMonitorToState, applyScanOutcome } from "@/lib/storeReducer";
 import type {
   AddMonitorHandlerResult,
@@ -143,6 +144,18 @@ export function LocalApp({ initialMonitorId }: { initialMonitorId?: string }) {
     setState(buildSeedState());
   }, []);
 
+  // Keyless live-diff simulator: applies a clearly labeled simulated scan to
+  // the local store (same pure reducer as a live scan) → React state update →
+  // the feed, diff inspector, and SSRF badges re-render immediately.
+  const handleSimulate = useCallback(async (): Promise<SimulatorOutcome> => {
+    const result = runLocalSimulation(stateRef.current, Date.now());
+    if (!result) {
+      throw new Error("No sample monitor is loaded to simulate. Reload the page and try again.");
+    }
+    setState(result.state);
+    return result.outcome;
+  }, []);
+
   const view = useMemo(() => buildViews(state, "local"), [state]);
 
   return (
@@ -151,6 +164,7 @@ export function LocalApp({ initialMonitorId }: { initialMonitorId?: string }) {
       initialMonitorId={initialMonitorId}
       onScan={handleScan}
       onAddMonitor={handleAdd}
+      onSimulate={handleSimulate}
       onResetDemo={handleReset}
     />
   );

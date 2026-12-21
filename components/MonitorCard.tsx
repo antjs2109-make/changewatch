@@ -120,7 +120,7 @@ export function MonitorCard({ monitor, index, selected, scanning, onSelect, onSc
           <div className="truncate">
             {monitor.snapshots.length} version{monitor.snapshots.length === 1 ? "" : "s"} ·{" "}
             {monitor.diffs.length} diff{monitor.diffs.length === 1 ? "" : "s"}
-            {latest?.derived ? " · illustrative before" : ""}
+            {latest?.source === "simulator" ? " · simulated" : latest?.derived ? " · illustrative before" : ""}
           </div>
         </div>
         <button

@@ -14,6 +14,7 @@ const STATUS_DOT: Record<RunLogEntry["status"], string> = {
   fallback: "bg-amber-400",
   error: "bg-rose-400",
   info: "bg-slate-400",
+  blocked: "bg-rose-400",
 };
 
 const STATUS_TEXT: Record<RunLogEntry["status"], string> = {
@@ -23,6 +24,7 @@ const STATUS_TEXT: Record<RunLogEntry["status"], string> = {
   fallback: "text-amber-200",
   error: "text-rose-200",
   info: "text-slate-300",
+  blocked: "text-rose-200",
 };
 
 const KIND_BADGE: Record<RunLogEntry["kind"], string> = {
@@ -30,6 +32,7 @@ const KIND_BADGE: Record<RunLogEntry["kind"], string> = {
   scan: "bg-emerald-400/15 text-emerald-300 ring-emerald-400/30",
   add: "bg-sky-400/15 text-sky-300 ring-sky-400/30",
   system: "bg-slate-400/15 text-slate-300 ring-slate-400/30",
+  simulator: "bg-fuchsia-400/15 text-fuchsia-300 ring-fuchsia-400/30",
 };
 
 export function RunLog({ entries }: RunLogProps) {
@@ -41,7 +44,8 @@ export function RunLog({ entries }: RunLogProps) {
         <div>
           <h3 className="text-sm font-semibold text-slate-100">Run log</h3>
           <p className="mt-0.5 text-[12px] text-slate-400">
-            Every seeded load, monitor add, live scan, and fallback is recorded with a timestamp.
+            Every seeded load, monitor add, live scan, fallback, and keyless simulator run (live diff + SSRF block) is
+            recorded with a timestamp.
           </p>
         </div>
         <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400">

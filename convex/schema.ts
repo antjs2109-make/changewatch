@@ -32,7 +32,9 @@ export default defineSchema({
     fetchedAt: v.number(),
     changeScore: v.number(),
     label: v.optional(v.string()),
-    source: v.optional(v.union(v.literal("seed"), v.literal("firecrawl"), v.literal("fallback"))),
+    source: v.optional(
+      v.union(v.literal("seed"), v.literal("firecrawl"), v.literal("fallback"), v.literal("simulator")),
+    ),
   }).index("by_monitor", ["monitorId", "fetchedAt"]),
 
   diffs: defineTable({

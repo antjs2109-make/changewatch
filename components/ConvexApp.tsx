@@ -6,6 +6,7 @@ import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { severityFromScore } from "@/lib/diff";
 import { buildSeedState, SEED_FILE } from "@/lib/seed";
+import { SIMULATOR_SSRF_PROBES, type SimulatorOutcome, type SsrfProbeResult } from "@/lib/simulator";
 import type {
   AddMonitorHandlerResult,
   DiffRecord,
@@ -48,6 +49,20 @@ interface ScanActionError {
 
 type ScanActionResponse = ScanActionOk | ScanActionFallback | ScanActionError;
 
+interface SimulateActionResponse {
+  status: "ok";
+  monitorId: string;
+  monitorTitle: string;
+  monitorUrl: string;
+  at: number;
+  addedLines: string[];
+  removedLines: string[];
+  changeScore: number;
+  summary: string;
+  message: string;
+  probes: SsrfProbeResult[];
+}
+
 function cleanConvexError(err: unknown): string {
   const raw = err instanceof Error ? err.message : String(err);
   const firstLine = raw.split("\n")[0] ?? raw;
@@ -63,6 +78,7 @@ function ConvexDashboard({ initialMonitorId }: { initialMonitorId?: string }) {
   const scanAction = useAction(api.scans.scanUrl);
   const addMutation = useMutation(api.monitors.addMonitor);
   const seedMutation = useMutation(api.monitors.seedDemo);
+  const simulateMutation = useMutation(api.monitors.simulateScan);
 
   const seedState = useMemo(() => buildSeedState(), []);
   const autoSeedTried = useRef(false);
@@ -180,12 +196,43 @@ function ConvexDashboard({ initialMonitorId }: { initialMonitorId?: string }) {
     [addMutation],
   );
 
+  // Keyless live-diff simulator in Convex mode: the mutation writes a new
+  // snapshot + diff, and the reactive useQuery(api.monitors.listFull)
+  // subscription pushes the updated feed/inspector without a reload.
+  const handleSimulate = useCallback(async (): Promise<SimulatorOutcome> => {
+    if (!remote || remote.monitors.length === 0) {
+      throw new Error(
+        "Convex is still connecting or seeding demo data — try the live-diff simulator again in a moment.",
+      );
+    }
+    const target =
+      remote.monitors.find((m) => remote.snapshots.some((s) => s.monitorId === m.id)) ?? remote.monitors[0];
+    const res = (await simulateMutation({
+      monitorId: target.id as Id<"watchedUrls">,
+      probeUrls: [...SIMULATOR_SSRF_PROBES],
+    })) as SimulateActionResponse;
+    return {
+      monitorId: res.monitorId,
+      monitorTitle: res.monitorTitle,
+      monitorUrl: res.monitorUrl,
+      at: res.at,
+      addedLines: res.addedLines,
+      removedLines: res.removedLines,
+      changeScore: res.changeScore,
+      severity: severityFromScore(res.changeScore),
+      summary: res.summary,
+      message: res.message,
+      probes: res.probes,
+    };
+  }, [remote, simulateMutation]);
+
   return (
     <ChangeWatchApp
       view={view}
       initialMonitorId={initialMonitorId}
       onScan={handleScan}
       onAddMonitor={handleAdd}
+      onSimulate={handleSimulate}
     />
   );
 }
