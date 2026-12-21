@@ -7,17 +7,17 @@
 - **Project:** ChangeWatch
 - **Event:** Build Break
 - **What it does:** Watches grant notices, policy pages, hackathon rules, and competitor pricing, and shows a deterministic line-by-line diff, a change score, and a plain-language summary whenever a page changes.
-- **Live app:** not deployed
-- **Repo:** none
-- **Frontend:** not deployed
-- **Convex deployment:** not deployed
+- **Live app:** https://changewatch-virid.vercel.app
+- **Repo:** https://github.com/antjs2109-make/changewatch
+- **Frontend:** https://changewatch-virid.vercel.app (Vercel production · Next.js 16)
+- **Convex deployment:** not deployed (code complete; awaits `npx convex deploy` login)
 - **Components:** none
 - **Partner stack:** convex, firecrawl
 - **Convex features:** schema, indexes, queries, mutations, actions, realtime queries
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-20T13:15:00Z
-- **Last updated:** 2026-12-21T05:30:00Z
+- **Last updated:** 2026-12-21T05:45:00Z
 
 ## Partner evidence
 
@@ -131,7 +131,7 @@ pre-crawled snapshots stay fully usable. Add any public URL in **Add monitor** a
 ## Verification Checklist (Incognito)
 
 - [x] First meaningful diff visible < 3s (no auth wall) — local: SSR HTML ~46 KB in ~0.13 s, first diff painted in
-      ~0.65 s in headless Chromium. *(Live URL check pending deployment.)*
+      ~0.65 s in headless Chromium. *(Live URL verified 2026-12-21 05:42 UTC: HTTP 200, 3 pre-crawled cards rendered.)*
 - [x] Keyless simulator: 1 click → result in ~0.1 s (`< 10 s`), live diff highlight on a sample page + 2/2 SSRF
       probes `BLOCKED · private_host` + 2 run-log entries; second click stacks another diff; 0 console errors.
       *(Works in demo mode (React state stream); the Convex `simulateScan` → `useQuery` path is typechecked and
@@ -140,8 +140,8 @@ pre-crawled snapshots stay fully usable. Add any public URL in **Add monitor** a
       (`POST /api/scan` ok → version history 2 → 3, new snapshot + diff). *(Real Firecrawl key + Convex deployment
       pending approval.)*
 - [x] No API keys or secrets in client bundle / git history — `.env.example` holds names only; key is server-only.
-- [ ] Live URL opens in incognito — pending Vercel + Convex deployment.
-- [ ] Public GitHub repository — pending owner approval to push.
+- [x] Live URL opens in incognito — https://changewatch-virid.vercel.app HTTP 200 (curl + headless browser, 2026-12-21 05:42 UTC); 3 pre-crawled cards and keyless simulator verified on the live URL (1 click → MEDIUM · 40 diff + 2/2 SSRF `BLOCKED · private_host` + 2 run-log entries). Live site runs zero-config demo mode; Convex deployment awaits login.
+- [x] Public GitHub repository — https://github.com/antjs2109-make/changewatch (public, `main` pushed 2026-12-21 05:38 UTC).
 
 ## Local verification (2026-12-21 UTC)
 
@@ -169,6 +169,12 @@ diff. Contact emails and phone numbers were omitted from the captured notices.
 - BUILD BREAK rules/schedule — `https://buildbreak.sh/` (`index.md`, page updated 2026-12-20)
 
 ## Log
+
+### 2026-12-21 — GitHub publish + Vercel production deploy
+
+- Public repo created: https://github.com/antjs2109-make/changewatch (`main` = 67938f3, 62 tracked files, secret scan clean).
+- Vercel production deployment (`vercel --prod`, project `changewatch`): https://changewatch-virid.vercel.app (deployment id `changewatch-9phrx1ajx-antjs2109-9199`). Build PASS on Vercel (Next.js 16, 20 s).
+- Live verification 2026-12-21 05:42 UTC: `GET /` HTTP 200 (46.6 KB), 3 sample cards and the **▶ Live Diff + SSRF 차단 시뮬레이터** button render; 1 click → live diff MEDIUM · 40 (+2/−1 lines) and 2/2 SSRF probes `BLOCKED · private_host`; `POST /api/scan` with `http://127.0.0.1:8080/admin` → 400 `private_host`. Screenshot: `browser/changewatch-live-simulator-2026-12-21-144227.png`.
 
 ### 2026-12-21 — keyless Live Diff + SSRF simulator (9edf741)
 

@@ -8,6 +8,8 @@
 Change detection and briefing for grant notices, policy pages, hackathon rules, and competitor pricing.
 Built for **Build Break — Virtual Hackathon, Week 1** with **Convex** + **Firecrawl**.
 
+**Live app:** https://changewatch-virid.vercel.app · **Repo:** https://github.com/antjs2109-make/changewatch
+
 ![ChangeWatch home](docs/screenshots/home-desktop.png)
 
 ![ChangeWatch keyless simulator — live diff + SSRF block](docs/screenshots/simulator-result.png)
