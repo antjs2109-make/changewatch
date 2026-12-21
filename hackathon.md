@@ -170,7 +170,7 @@ diff. Contact emails and phone numbers were omitted from the captured notices.
 
 ## Log
 
-### 2026-12-21 — keyless Live Diff + SSRF simulator (HEAD)
+### 2026-12-21 — keyless Live Diff + SSRF simulator (9edf741)
 
 Applied the final Gemini red-team feedback: added the keyless 1-click **Live Diff + SSRF 차단 시뮬레이터** at the top
 of the first screen (`components/ChangeWatchApp.tsx`, `components/LocalApp.tsx`, `components/ConvexApp.tsx`,
